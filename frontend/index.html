@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Transcriber</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="glow-dot"></div>
+                <h1>AI <span>Transcriber</span></h1>
+            </div>
+            <p>Alakítsd át a videóidat szöveggé másodpercek alatt.</p>
+        </header>
+
+        <main>
+            <div class="glass-card">
+                <form id="transcribe-form">
+                    <div class="platform-selector">
+                        <label class="radio-label">
+                            <input type="radio" name="platform" value="instagram" checked>
+                            <span class="radio-btn">Instagram</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="platform" value="tiktok">
+                            <span class="radio-btn">TikTok</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="platform" value="youtube">
+                            <span class="radio-btn">YouTube</span>
+                        </label>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="url" id="url-input" placeholder="Illeszd be a videó linkjét ide..." required>
+                        <div class="input-glow"></div>
+                    </div>
+
+                    <button type="submit" id="submit-btn">
+                        <span class="btn-text">Szöveg Generálása</span>
+                        <div class="spinner hidden" id="loading-spinner"></div>
+                    </button>
+                </form>
+
+                <div class="output-container">
+                    <div class="output-header">
+                        <h3>Eredmény</h3>
+                        <button id="copy-btn" class="copy-btn" aria-label="Szöveg másolása">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span id="copy-text">Másolás</span>
+                        </button>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <textarea id="output-text" readonly placeholder="A generált szöveg itt fog megjelenni..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div class="backend-notice">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <p>UI teszt mód. A Python scriptek futtatásához backend API (pl. FastAPI) csatlakoztatása szükséges.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
